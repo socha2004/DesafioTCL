@@ -1,5 +1,7 @@
 using DesafioTCL.API.Data;
 using Microsoft.EntityFrameworkCore;
+using DesafioTCL.API.Repositories;
+using DesafioTCL.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     ));
 
 // Add services to the container.
+
+// Repositories
+builder.Services.AddScoped<ITarefaRepository, TarefaRepository>();
+
+// Services
+builder.Services.AddScoped<ITarefaService, TarefaService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
