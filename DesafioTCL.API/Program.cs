@@ -37,7 +37,31 @@ builder.Services.AddOpenApi();
 
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
+    {
+        Title = "DesafioTCL.API",
+        Version = "v1",
+        Description = """
+            API REST desenvolvida como parte dp desafio técnico.
+
+            O projeto permite o gerenciamento de tarefas, oferecendo
+            operações para cadastro, consulta, atualização e exclusão.
+
+            **Funcionalidades:**
+            - Cadastro de tarefas.
+            - Consulta de tarefas cadastradas.
+            - Atualização de informações.
+            - Alteração individual do status.
+            - Exclusão de tarefas.
+
+            **Tecnologias:** C#, ASP.NET Core 10, Entity Framework Core 10 e SQLite.
+            """
+    });
+
+    // Mantenha aqui sua configuração de documentação XML.
+});
 
 //Error Handler config
 
