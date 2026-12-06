@@ -13,4 +13,12 @@ public class TarefaResponseDto
     public DateTime DataCriacao { get; set; }
 
     public StatusTarefa Status { get; set; }
+
+    public string StatusDescricao => Status switch
+    {
+        StatusTarefa.Pendente => "Pendente",
+        StatusTarefa.EmAndamento => "Em andamento",
+        StatusTarefa.Concluida => "Concluido",
+        _ => "Desconhecido"
+    };
 }
