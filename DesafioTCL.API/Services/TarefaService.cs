@@ -74,6 +74,20 @@ public class TarefaService : ITarefaService
         return true;
     }
 
+    public async Task<TarefaResponseDto?> UpdateStatusAsync(int id, AlterarStatusTarefaDto dto)
+    {
+        var tarefa = await _repository.GetByIdAsync(id);
+
+        if (tarefa == null)
+            return null;
+
+        tarefa.Status = dto.Status;
+
+        await _repository.UpdateAsync(tarefa);
+
+        return MapToResponse(tarefa);
+    }
+
     private static TarefaResponseDto MapToResponse(Tarefa tarefa)
     {
         return new TarefaResponseDto

@@ -93,4 +93,22 @@ public class TarefaController : ControllerBase
 
         return NoContent();
     }
+
+    /// <summary>
+    /// Atualiza somente o status de uma tarefa existente.
+    /// </summary>
+    /// <param name="id">Identificador único da tarefa.</param>
+    /// <param name="dto">Status a ser atualizada.</param>
+    /// <returns>Dados da tarefa atualizada.</returns>
+    /// <response code="200">Tarefa atualizada com sucesso.</response>
+    /// <response code="404">Tarefa não encontrada.</response>
+    [HttpPatch("{id}/status")]
+    public async Task<ActionResult<TarefaResponseDto>> UpdateStatus(int id, [FromBody] AlterarStatusTarefaDto dto)
+    {
+        var tarefa = await _tarefaService.UpdateStatusAsync(id, dto);
+        if (tarefa == null)
+            return NotFound();
+
+        return Ok(tarefa);
+    }
 }

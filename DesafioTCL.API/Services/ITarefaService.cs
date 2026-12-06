@@ -13,4 +13,6 @@ public interface ITarefaService
     Task<TarefaResponseDto?> UpdateAsync(int id, UpdateTarefaDto dto);
 
     Task<bool> DeleteAsync(int id);
+
+    Task<TarefaResponseDto?> UpdateStatusAsync(int id, AlterarStatusTarefaDto dto);
 }
