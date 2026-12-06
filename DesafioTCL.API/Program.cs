@@ -20,25 +20,7 @@ builder.Services.AddSwaggerGen(options =>
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
 
     options.IncludeXmlComments(xmlPath);
-});
 
-// Add services to the container.
-
-// Repositories
-builder.Services.AddScoped<ITarefaRepository, TarefaRepository>();
-
-// Services
-builder.Services.AddScoped<ITarefaService, TarefaService>();
-
-builder.Services.AddControllers();
-
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-// Swagger
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
     options.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
     {
         Title = "DesafioTCL.API",
@@ -59,9 +41,24 @@ builder.Services.AddSwaggerGen(options =>
             **Tecnologias:** C#, ASP.NET Core 10, Entity Framework Core 10 e SQLite.
             """
     });
-
-    // Mantenha aqui sua configuração de documentação XML.
+    
 });
+
+// Add services to the container.
+
+// Repositories
+builder.Services.AddScoped<ITarefaRepository, TarefaRepository>();
+
+// Services
+builder.Services.AddScoped<ITarefaService, TarefaService>();
+
+builder.Services.AddControllers();
+
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+
+// Swagger
+builder.Services.AddEndpointsApiExplorer();
 
 //Error Handler config
 
@@ -76,6 +73,13 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+}
+
+// Migration update
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.MigrateAsync();
 }
 
 app.UseExceptionHandler();
