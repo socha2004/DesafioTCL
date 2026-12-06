@@ -5,6 +5,8 @@ namespace DesafioTCL.API.DTOs;
 
 public class AlterarStatusTarefaDto
 {
-    [Required]
+    [Required(ErrorMessage = "O status é obrigatório.")]
+    [EnumDataType(typeof(StatusTarefa),
+    ErrorMessage = "O status informado é inválido.")]
     public StatusTarefa Status { get; set; }
 }
